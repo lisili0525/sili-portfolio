@@ -1,5 +1,13 @@
 # Animation and Scene Architecture Update Proposal
 
+## Formal release succeeded — November 19, 2026
+
+- Published https://silispace.net/ at6adeafbed583bfde48dd1b7eccd9b15b66aaf2b6. Main push and Pages run44481249221 succeeded (https://github.com/lisili0525/sili-portfolio/actions/runs/44481249221), deployment7907073792.
+- Remote release tag release/seated-d-2026-11-19. Previous formal55bcb3d8702ce2565e0189aaaa5798b4baa669f7 retained by remote rollback/production-before-seated-d-2026-11-19.
+- Actual formal browser verification passed: D-only even with legacy soft URL, no comparison controls, all SVG artwork decodes, workstation opens, both matte upper assets present, no console errors. Screenshot tmp/production-6adeafb.png. Local asset/type checks,65/65 unit tests and production build passed; GitHub repeated checks/build successfully.
+- All pending app/source work was committed in6adeafb. This post-deploy report remains local documentation, with no second production-triggering push. Later changes require new formal publication authorization.
+
+
 ## Formal publication authorized — November 19, 2026
 
 Owner requested publishing current local D-only work to https://silispace.net/. Previous live55bcb3d8702ce2565e0189aaaa5798b4baa669f7 is saved under rollback/production-before-seated-d-2026-11-19. Release scope and validation in docs/PRODUCTION_RELEASE.md. This authorization covers this release. Preserve all historical assets and future changes; no blanket authorization for later releases.

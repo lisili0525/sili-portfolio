@@ -1,3 +1,15 @@
+# Production release — December 1, 2026
+
+Owner explicitly requested pushing the reviewed local updates. Scope: resume-backed workstation content; six dated personal milestones; illustrated top-bound calendar with native panoramic art and soft forward-facing paper turns; associated source/provenance and documentation. No resume PDFs or unrelated `outputs/` files are included.
+
+Previous production: `6adeafbed583bfde48dd1b7eccd9b15b66aaf2b6`. Rollback tag: `rollback/production-before-calendar-2026-12-01`. The main-branch update is a fast-forward, with no history rewrite.
+
+Pre-publication checks on December 1: registered asset checks, typecheck, 65 unit/integration tests, production build and diff check passed. Prior calendar browser verification covered all five configured browser/device profiles, source/display aspect ratios, paragraph readability, directional paper curl, interruption, dragging, reduced motion, page memory and focus return. The owner reviewed the current local preview before requesting publication.
+
+Publication outcome is recorded in the release report after the matching Pages workflow finishes.
+
+---
+
 # Production release — November 19, 2026
 
 Owner explicitly authorized publishing the current local D-only version to the formal website.
@@ -33,3 +45,7 @@ The existing local scene work, independent transparent artwork and preserved rev
 Use the saved tag as the known-good previous production source. To roll back the website without rewriting Git history, create a release commit restoring the tracked application tree from this tag, validate/build it, and push that commit to main. Alternatively, run the existing Pages workflow on this tag to redeploy that exact source. A rollback is a separate future publication action; no force push is required.
 
 The production release commit is the commit introducing this document; the actual Pages result is recorded in the release report after deployment.
+
+## November 19 deployment result
+
+Published commit `6adeafbed583bfde48dd1b7eccd9b15b66aaf2b6`, Pages run [44481249221](https://github.com/lisili0525/sili-portfolio/actions/runs/44481249221), deployment `7907073792`, release tag `release/seated-d-2026-11-19`. Actual formal browser checks passed for D-only rendering, legacy URL, independent artwork decode, workstation and console. Previous source is preserved by the rollback tag above.

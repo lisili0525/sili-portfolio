@@ -53,20 +53,20 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}body{b
 .music-browse-controls[hidden]{display:none}
 .music-browse-controls button{border:1px solid #d5c4a9;border-radius:18px;background:#faf3e6;padding:6px 12px;font-size:12px}
 .album-view .music-browse-controls{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);border:1px solid #d5c4a9;border-radius:24px;box-shadow:0 4px 18px #35241330}
-@media(min-width:701px){dialog.with-piano[data-entry]:not(.album-view){left:auto;right:24px}}
+@media(min-width:701px){dialog.with-piano[data-entry]:not(.album-view):not(.calendar-view){left:auto;right:24px}}
 @media(max-width:640px){#music-toggle{right:12px;bottom:max(64px,calc(env(safe-area-inset-bottom) + 56px))}#piano-playback{right:68px;bottom:max(64px,calc(env(safe-area-inset-bottom) + 56px))}}
 @media(prefers-reduced-motion:reduce){.sili{transition:none}}
 
 /* The album is the object itself: no surrounding window or toolbar. */
 /* Nearly opaque content improves readability; positioning keeps activities visible. */
-dialog:not(.album-view){position:fixed;inset:50% 24px auto auto;transform:translateY(-50%);margin:0;width:min(480px,calc(100vw - 32px));max-height:82vh;max-height:82dvh;background:rgba(255,249,233,.92);color:#302b22;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);border-color:#fff5ddb3;box-shadow:0 12px 45px #30231833}
-dialog:not(.album-view)::backdrop{background:#24180f0d;backdrop-filter:none}
-dialog[data-entry="workstation"]:not(.album-view),dialog[data-entry="computer"]:not(.album-view),dialog[data-entry="notebook"]:not(.album-view),dialog[data-entry="cats"]:not(.album-view){right:auto;left:24px}
-dialog:not(.album-view) .paper{padding:30px 32px}
-dialog:not(.album-view) .paper p,dialog:not(.album-view) .paper small{color:#252016;font-weight:500}
-dialog:not(.album-view) .paper .note{color:#30291e}
-dialog:not(.album-view) .close{background:#fff8e2bd}
-@media(max-width:700px){dialog:not(.album-view),dialog[data-entry="workstation"]:not(.album-view),dialog[data-entry="computer"]:not(.album-view),dialog[data-entry="notebook"]:not(.album-view),dialog[data-entry="cats"]:not(.album-view){inset:auto 12px max(12px,env(safe-area-inset-bottom));transform:none;width:calc(100vw - 24px);max-height:43vh;max-height:43dvh}dialog:not(.album-view) .paper{padding:24px}}
+dialog:not(.album-view):not(.calendar-view){position:fixed;inset:50% 24px auto auto;transform:translateY(-50%);margin:0;width:min(480px,calc(100vw - 32px));max-height:82vh;max-height:82dvh;background:rgba(255,249,233,.92);color:#302b22;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);border-color:#fff5ddb3;box-shadow:0 12px 45px #30231833}
+dialog:not(.album-view):not(.calendar-view)::backdrop{background:#24180f0d;backdrop-filter:none}
+dialog[data-entry="workstation"]:not(.album-view):not(.calendar-view),dialog[data-entry="computer"]:not(.album-view):not(.calendar-view),dialog[data-entry="notebook"]:not(.album-view):not(.calendar-view),dialog[data-entry="cats"]:not(.album-view):not(.calendar-view){right:auto;left:24px}
+dialog:not(.album-view):not(.calendar-view) .paper{padding:30px 32px}
+dialog:not(.album-view):not(.calendar-view) .paper p,dialog:not(.album-view):not(.calendar-view) .paper small{color:#252016;font-weight:500}
+dialog:not(.album-view):not(.calendar-view) .paper .note{color:#30291e}
+dialog:not(.album-view):not(.calendar-view) .close{background:#fff8e2bd}
+@media(max-width:700px){dialog:not(.album-view):not(.calendar-view),dialog[data-entry="workstation"]:not(.album-view):not(.calendar-view),dialog[data-entry="computer"]:not(.album-view):not(.calendar-view),dialog[data-entry="notebook"]:not(.album-view):not(.calendar-view),dialog[data-entry="cats"]:not(.album-view):not(.calendar-view){inset:auto 12px max(12px,env(safe-area-inset-bottom));transform:none;width:calc(100vw - 24px);max-height:43vh;max-height:43dvh}dialog:not(.album-view):not(.calendar-view) .paper{padding:24px}}
 
 /* Activity sheets share a 207px head in padded 576px cells: 197.5 room pixels. */
 .sili.is-activity{height:58.4%;aspect-ratio:1;transition:none}

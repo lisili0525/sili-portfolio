@@ -2,6 +2,7 @@ import { useInteractionFeedback } from './hooks/useInteractionFeedback.js';
 import { canonicalEntry } from './data/destinations.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Room } from './components/Room.jsx';
+import { Calendar } from './components/Calendar.jsx';
 import { PhotoAlbum } from './components/PhotoAlbum.jsx';
 import { PianoControls } from './components/PianoControls.jsx';
 import { entries } from './data/entries.jsx';
@@ -11,7 +12,7 @@ import { useFullscreen } from './hooks/useFullscreen.js';
 export function App() {
   const rootRef = useRef(null), roomRef = useRef(null), dialogRef = useRef(null), exploreRef = useRef(null), navRef = useRef(null);
   const origin = useRef(null), request = useRef(0), mounted = useRef(false), switchingDialog = useRef(false);
-  const [entry,setEntry] = useState(null), [menu,setMenu] = useState(false), [spread,setSpread] = useState(0);
+  const [entry,setEntry] = useState(null), [menu,setMenu] = useState(false), [spread,setSpread] = useState(0), [calendarPage,setCalendarPage] = useState(0);
   const {services,piano} = useRoomRuntime(rootRef);
   useInteractionFeedback(rootRef);
   const screen = useFullscreen();
@@ -49,6 +50,7 @@ export function App() {
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
     if (entry === 'photos') dialog.querySelector('.photo-album')?.focus();
+    if (entry === 'milestones') dialog.querySelector('.life-calendar')?.focus();
   },[entry]);
   useEffect(() => {
     if (!menu) return;
@@ -87,9 +89,9 @@ export function App() {
     <Room roomRef={roomRef} onEntry={openEntry} />
     <nav ref={navRef} id="destinations" aria-label="Room destinations" hidden={!menu}>{Object.entries(entries).map(([key,value]) => <button key={key} type="button" onClick={event => openEntry(key,event.currentTarget)}>{value.title}</button>)}</nav>
     <dialog ref={dialogRef} id="detail" aria-labelledby="detail-title" data-entry={entry || undefined}
-      className={[entry === 'photos' ? 'album-view' : '', piano.engaged ? 'with-piano' : ''].filter(Boolean).join(' ')}
+      className={[entry === 'photos' ? 'album-view' : entry === 'milestones' ? 'calendar-view' : '', piano.engaged ? 'with-piano' : ''].filter(Boolean).join(' ')}
       onClose={closed} onCancel={() => { request.current++; }} onClick={event => {
-        if (entry === 'photos') { if (!event.target.closest('.album-stage,.close,.music-browse-controls,.room-music-controls')) dialogRef.current.close(); return; }
+        if (entry === 'photos' || entry === 'milestones') { if (!event.target.closest('.album-stage,.life-calendar,.close,.music-browse-controls,.room-music-controls')) dialogRef.current.close(); return; }
         if (event.target !== event.currentTarget) return;
         const rect = event.currentTarget.getBoundingClientRect();
         if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialogRef.current.close();
@@ -97,7 +99,7 @@ export function App() {
       <button className="close" aria-label="Close and return to the room" onClick={() => dialogRef.current.close()}>×</button>
       <div className="paper"><p className="eyebrow" id="detail-label">{content?.label}</p><h2 id="detail-title">{content?.title}</h2>
         <div id="detail-body" onClick={event => { const trigger = event.target.closest('button[data-entry]'); if (trigger) openEntry(trigger.dataset.entry,trigger); }}>
-          {entry === 'photos' ? <PhotoAlbum spread={spread} onSpread={setSpread} /> : entry === 'music' ? <><p>Music is part of my life, both listening and playing.</p><p className="note">Choose a recording below. Selecting a piece starts it from the beginning.</p><PianoControls piano={piano} controller={services} /></> : content ? content.body : null}
+          {entry === 'photos' ? <PhotoAlbum spread={spread} onSpread={setSpread} /> : entry === 'milestones' ? <Calendar page={calendarPage} onPage={setCalendarPage} /> : entry === 'music' ? <><p>Music is part of my life, both listening and playing.</p><p className="note">Choose a recording below. Selecting a piece starts it from the beginning.</p><PianoControls piano={piano} controller={services} /></> : content ? content.body : null}
         </div>
       </div>
       {piano.engaged && entry && entry !== 'music' && <PianoControls piano={piano} controller={services} compact />}

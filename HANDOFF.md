@@ -1,5 +1,66 @@
 # Sili's Little House — Project Handoff
 
+## Formal publication authorized — December 1, 2026
+
+Owner requested pushing the reviewed resume/content and calendar updates after viewing the local preview. Remote main remains `6adeafb`, matching the local base. Release scope and rollback are in `docs/PRODUCTION_RELEASE.md`. Exclude unrelated resume-generation `outputs/`; preserve all pending files. Registered asset checks, typecheck, 65 tests, build and diff check passed again before publication. This authorization covers this release only; the actual deployment result is recorded after Pages finishes.
+
+
+## Panoramic calendar art and soft paper curl — November 27, 2026
+
+Owner reported squashed artwork and rigid page motion. Replaced six square atlas tiles with six original native 2.4:1 panorama PNGs under `assets/calendar/`, with exact prompts/provenance in `wide-v1-provenance.json`; original atlas retained for history. `Calendar` renders proportionate `img` elements in matching slots, using `object-fit: cover`, with no width/height distortion. This also avoids duplicate imported/copied build assets by using the existing artwork publisher.
+
+Paper motion now samples progress on one finite requestAnimationFrame loop and distributes a travelling curl over 18 adjacent independently projected strips. The free edge leads and the bound edge follows; per-strip lighting and a subtly textured reverse supply paper depth. Independent world-space placement and per-strip perspective avoid Safari flattening nested transforms; explicit front/reverse selection avoids its backface-compositing differences. Strip-local clipping keeps the paper continuous, and drag handlers suppress native text selection. This fixes an underlying flaw in the prior implementation: endpoint-only CSS transitions had zero curl at both endpoints, so automatic turns stayed rigid despite the four-strip model. Forward turns still lift toward the viewer. Cancelled drag, interruption, reduced motion, remembered page and cleanup remain supported. Local only, no publication. Validation: 65 unit tests, typecheck and production build passed; ten image-ratio/readability/interaction checks passed across five browser/device profiles before the final compositor adjustment, followed by five passing final interaction/held-curl checks across Chromium, Firefox, WebKit, Android and iPhone emulation. Inspected resting artwork and fixed mid-drag paper views, including Safari, under `tmp/calendar/`. Final build contains each new image once and excludes the historical atlas. No physical-device performance claim.
+
+
+## Calendar flip direction correction — November 27, 2026
+
+Owner clarified that the free lower edge must lift toward the viewer before turning over the top binding. Reversed the X-axis rotation and connected-strip bend signs in `Calendar.jsx`: forward turns now travel through positive Z instead of receding into the screen. Reverse turns retrace that path. Added a browser regression checking the animated lower edge has positive Z; existing committed/cancelled drag and interruption checks still apply. No artwork, content, or publication changes.
+
+## Illustrated life calendar — November 27, 2026
+
+Owner approved `concepts/calendar-flip-concept-v1.png` and requested implementation. Calendar now uses `src/components/Calendar.jsx` and scoped `calendar.css`, with six chronological one-paragraph milestones from `src/data/calendar.js`. Decorative six-scene artwork/provenance is under `assets/calendar/`. The enlarged calendar has a top wire binding, paper stack, previous/next controls, arrow-key navigation, lower-edge vertical dragging, and a segmented top-axis 3D paper turn. Reduced motion changes pages immediately. New navigation replaces pending turns; drag cancellation returns to the original page; effect cleanup cancels timers/frames. App retains the last completed calendar page across closing/reopening and keeps arrival gating, Escape/focus return, modal music controls, album and other destinations unchanged. Ordinary dialog styles explicitly exclude the calendar.
+
+Local implementation only; no production publishing authorization was requested or consumed. Resume content edits from the prior checkpoint remain pending together with this work. Final checks: typecheck, 65/65 unit tests, production build and diff check passed. Ten final browser checks passed across Chromium, Firefox, WebKit, Android and iPhone emulation: boundary controls, button/keyboard navigation, committed and cancelled drag, interrupted turns, runtime reduced-motion change, Escape/focus return, completed page memory, and all six paragraphs fitting above navigation at a minimum 16px. Desktop resting/mid-turn and mobile reading screenshots were inspected under ignored `tmp/calendar/`. This is browser emulation, not physical-device validation. Local dev preview is available at http://127.0.0.1:5174/ while its process remains running.
+
+
+## Resume-backed content — November 27, 2026
+
+Owner requested information-only updates to Calendar and computer/notebook content from two supplied resumes. Updated `src/data/entries.jsx` and the two existing content components: dated education/internship timeline; CoffeeHeads, SiliSpace, biomedical ML, SVD/PCA, and cloud modeling descriptions. Preserved combined workstation, visuals, behavior, and all pending documentation edits. Source mapping and factual boundaries: `docs/CONTENT_SOURCES.md`. No private contact details or source PDFs added to production assets. Cloud particle counts remain feasibility targets, not completed runs.
+
+Validation: typecheck, 65/65 existing tests, production build, and diff check passed. Local Chromium desktop/iPhone-emulation checks passed for Calendar-to-workstation navigation, vertical scrolling, no horizontal overflow, no project placeholders, and no page errors. Screenshots in ignored `tmp/resume-content/`; inspected desktop workstation and mobile notebook captures. No Git commit, push, review Site update, or formal deployment in this task. Formal release baseline below remains unchanged.
+
+
+## Consolidated handoff — November 24, 2026
+
+Documentation-only synchronization requested by the owner. Local HEAD is `6adeafbed583bfde48dd1b7eccd9b15b66aaf2b6`; no application changes, commit, push or deployment accompany this update. Existing uncommitted documentation edits are preserved. `PRD.md` now starts with the authoritative current product baseline, replacing the misleading implication that A/B experimentation or separate workstation entries are still current.
+
+### Current state to preserve
+
+- Formal release recorded November 19: https://silispace.net/, `6adeafb`; successful Pages run `44481249221`, deployment `7907073792`; remote tag `release/seated-d-2026-11-19`. Previous formal `55bcb3d` is saved as `rollback/production-before-seated-d-2026-11-19`. This checkpoint uses recorded publication evidence and local code, not a new November 24 live audit.
+- Independent review is v44 at https://sili-runtime-preview.icychestnut1.chatgpt.site/?review=44 . Its isolated source SHA is `704ac4dd2cbd9a6e7353cb416ba0aff14db439b2`; this is not the formal GitHub commit. Full opaque version/deployment IDs remain in the D-only checkpoint below.
+- D/painted is fixed in `src/components/Room.jsx` for every build mode. Comparison UI is removed, legacy texture query values are ignored, and historical assets are retained. Do not restore A/B controls or the old soft default.
+- One workstation entry, seven Explore destinations; legacy computer/notebook aliases route to workstation. Retain stationary typing/writing alternation, still typing under reduced motion, and loose-pen visibility. Coffee, piano/audio, album, cats, cancellation and 600ms interaction feedback retain their existing behavior.
+- Active seated upper variants: `src/scene/assets/seatedMaterials.js`, selected in `Residents.jsx`; lower variants: `seatedStudy.js` rendered by `DeskSeatedBody.jsx`. Sources, exact prompts, hashes and registration are in `assets/rebuilt/v1/seating-study/`. `prepare-seated-materials.mjs` and `prepare-seated-study.mjs` reproduce registration; both check scripts are included in `assets:check`.
+- Final lower scales: computer `.65`, writing `.70`, shared hip `(1360,785)`. Writing's small increase in v42 supersedes v41's shared `.65`. Preserve the original upper angles/full hems and the real chair back/posts/lower rails plus desk foreground ordering; no duplicated cushion/floor patch. Rejected vector body is archive-only. Do not enlarge legs to satisfy the obsolete y935 sole target.
+- Racket frame3 uses `.94` scale about `50% 95.49%`; calendar has its own existing calibration. Closed left/right sash and glass mirrors preserve outside hinges/central handles. Keep the continuous soft daylight spreading to rug/lower bookcase, curtain/window state coupling, cartoon garden and aged calendar.
+
+### Validation and evidence
+
+Release checks passed: asset/source/alpha/hash and material silhouette checks, typecheck, 65 unit tests, production build and GitHub Pages checks. D-only browser6/6 and compiled preview4/4 passed; broader earlier seated checks covered Chromium/Firefox/WebKit/Android/iPhone. Actual formal smoke checks passed (D-only legacy URL, all SVG artwork decoding, workstation, no console errors). Evidence: `tmp/production-6adeafb.png`, `tmp/workstation-review/character-style-v41.png`, `style-writing-v42.png`, `tennis-v43.png`, and `tmp/d-only-{browser,compiled}.log`. These temporary files may not survive another checkout; source/provenance is retained in Git. A publish or passing smoke check does not prove exact aesthetic matching or real-device/audible validation.
+
+### Continuing work
+
+Use the consolidated PRD baseline and current code before the chronological entries below. Those entries intentionally preserve rejected experiments and superseded parameters. Further changes must preserve all sources and pending edits; formal publication requires a fresh owner request. The November 19 authorization was consumed by the successful release. This November 24 request is documentation only.
+
+
+## Formal release succeeded — November 19, 2026
+
+- Published https://silispace.net/ at6adeafbed583bfde48dd1b7eccd9b15b66aaf2b6. Main push and Pages run44481249221 succeeded (https://github.com/lisili0525/sili-portfolio/actions/runs/44481249221), deployment7907073792.
+- Remote release tag release/seated-d-2026-11-19. Previous formal55bcb3d8702ce2565e0189aaaa5798b4baa669f7 retained by remote rollback/production-before-seated-d-2026-11-19.
+- Actual formal browser verification passed: D-only even with legacy soft URL, no comparison controls, all SVG artwork decodes, workstation opens, both matte upper assets present, no console errors. Screenshot tmp/production-6adeafb.png. Local asset/type checks,65/65 unit tests and production build passed; GitHub repeated checks/build successfully.
+- All pending app/source work was committed in6adeafb. This post-deploy report remains local documentation, with no second production-triggering push. Later changes require new formal publication authorization.
+
+
 ## Formal publication authorized — November 19, 2026
 
 Owner requested publishing current local D-only work to https://silispace.net/. Previous live55bcb3d8702ce2565e0189aaaa5798b4baa669f7 is saved under rollback/production-before-seated-d-2026-11-19. Release scope and validation in docs/PRODUCTION_RELEASE.md. This authorization covers this release. Preserve all historical assets and future changes; no blanket authorization for later releases.

@@ -59,3 +59,5 @@
 最新 v44（覆盖前文A/B要求）：主人要求删除A/B，只留D。运行时固定painted，切换栏已移除，旧texture参数不再切换风格。保留历史素材以回退，正式站未改。
 
 正式发布授权（11月19日）：主人要求将当前本地D-only版推送至正式站。本次发布包含v35–44修复，回退版本55bcb3d，标签rollback/production-before-seated-d-2026-11-19。最终部署结果以最新HANDOFF为准。此授权仅覆盖这次发布。
+
+正式发布结果：11月19日已成功发布6adeafb至silispace.net；Pages运行44481249221与部署7907073792均成功。远端release/seated-d-2026-11-19，旧55bcb3d保存在rollback/production-before-seated-d-2026-11-19。本地顶部checkpoint为最新；不得再按旧段落把正式站当作55bcb3d。后续新修改需新的正式发布授权。

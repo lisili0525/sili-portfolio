@@ -1,0 +1,46 @@
+/* The calendar is an enlarged physical object, without a surrounding panel. */
+dialog.calendar-view{position:fixed;inset:0;margin:0;transform:none;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;overflow:auto;color:#432c1c}
+dialog.calendar-view::backdrop{background:#281b13a6;backdrop-filter:blur(5px)}
+.calendar-view .paper{padding:0!important}
+.calendar-view .paper>.eyebrow,.calendar-view .paper>#detail-title{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+.calendar-view #detail-body{min-height:100dvh;display:grid;place-items:center;padding:60px 22px 78px}
+.calendar-view .close{position:fixed;top:16px;right:18px;float:none;margin:0;z-index:12;width:42px;height:42px;background:#fff5df;border:1px solid #8d6949;color:#432c1c}
+.life-calendar{position:relative;width:min(570px,calc((100dvh - 142px)*.80),100%);aspect-ratio:.80;z-index:0;outline:none;transform-style:preserve-3d}
+.calendar-stack{position:absolute;inset:0 0 0;border:2px solid #65482f;border-radius:5px 5px 10px 10px;background:#f7e8c9;box-shadow:0 4px 0 -1px #dcc7a2,0 5px 0 #6c4b30,0 9px 0 -1px #e7d0a7,0 10px 0 #6c4b30;transform-style:preserve-3d}
+.calendar-page-content{position:absolute;inset:0;overflow:hidden;border-radius:3px 3px 8px 8px}
+.calendar-face{position:relative;height:100%;margin:0!important;padding:0!important;border:0!important;background:#fff2d9;display:flex;flex-direction:column;overflow:hidden;color:#432c1c}
+.calendar-art{display:block;width:100%;aspect-ratio:2.4;flex:0 0 auto;object-fit:cover;object-position:center;border-bottom:1px solid #9b775433;user-select:none}
+.calendar-copy{flex:1;padding:clamp(17px,3vh,28px) clamp(20px,3.5vw,38px) 70px;background:radial-gradient(ellipse at 30% 20%,#fffaf080,transparent 75%);overflow-y:auto;overscroll-behavior:contain}
+.calendar-date{font:600 clamp(14px,1.8vh,18px)/1.4 'Lora',Georgia,serif;color:#765339}
+.calendar-view .calendar-copy h3{font:500 clamp(23px,3.3vh,32px)/1.16 'Lora',Georgia,serif;margin:10px 0 17px;color:#432c1c}
+.calendar-view .calendar-copy p{font:400 clamp(16px,2.1vh,19px)/1.65 'Lora',Georgia,serif;margin:0;color:#432c1c!important}
+.calendar-navigation{position:absolute;bottom:13px;left:20px;right:20px;z-index:6;display:flex;align-items:center;justify-content:space-between;background:#fff2d9;border-top:1px solid #8d694922;padding-top:8px;gap:10px}
+.calendar-navigation button{border:0;border-radius:5px;background:transparent;padding:8px;min-height:44px;min-width:70px;font:500 16px 'Lora',Georgia,serif;color:#432c1c}
+.calendar-navigation button:hover:not(:disabled){background:#e8d5b4}.calendar-navigation button:disabled{opacity:.35;cursor:default}
+.calendar-navigation span{font:16px 'Lora',Georgia,serif}
+.calendar-hanger{position:absolute;top:-34px;left:calc(50% - 23px);width:46px;height:40px;border:3px solid #75583a;border-bottom:0;border-radius:50% 50% 0 0;transform:rotate(0deg);z-index:-1;background:#f5e4c6;box-shadow:inset 0 2px #fff8e9}
+.calendar-rings{position:absolute;z-index:10;inset:-17px 12px auto;display:flex;justify-content:space-between;pointer-events:none}
+.calendar-rings i{height:31px;width:9px;border:2px solid #5e4b39;border-radius:8px;background:linear-gradient(90deg,#9c8669,#e9d8b8 50%,#89745a);box-shadow:2px 2px 1px #3f2b1e55}
+.calendar-turn{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d;z-index:5}
+.calendar-leaf-segment{position:absolute;top:0;left:0;width:100%;height:calc(100% / 18);transform-origin:50% 0;transform-style:preserve-3d}
+.calendar-leaf-crop{position:absolute;inset:0;clip-path:inset(-.7px 0);backface-visibility:visible;transform:translateZ(.1px)}
+.calendar-leaf-picture{position:absolute;width:100%;height:1800%;}
+.calendar-leaf-back{position:absolute;inset:0;background:linear-gradient(180deg,#e4cca5,#fff0d4);backface-visibility:visible;transform:rotateX(180deg);box-shadow:inset 0 -1px #b2997733}
+/* Motion is sampled along the curl; CSS endpoint interpolation would flatten it. */
+.calendar-paper-light{position:absolute;inset:0 0 -.8px;background:#62462c;opacity:var(--paper-shade,0);pointer-events:none;backface-visibility:visible}
+.calendar-leaf-back{inset:0 0 -.8px;background:repeating-linear-gradient(8deg,#b59b7108 0 1px,transparent 1px 4px),#fff0d5;box-shadow:none}
+
+.calendar-drag{position:absolute;z-index:7;bottom:68px;left:30%;right:30%;height:22px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;display:flex;align-items:center;justify-content:center}
+.calendar-drag:active{cursor:grabbing}.calendar-drag span{width:42px;height:4px;border-radius:4px;background:#98764e66}
+.calendar-gesture-hint{position:absolute;top:calc(100% + 23px);left:0;right:0;text-align:center;font:12px/1.5 'DM Sans',sans-serif;color:#fff1db}
+.calendar-view .music-browse-controls{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);border-radius:24px;z-index:12;width:max-content;max-width:calc(100vw - 100px)}
+@media(max-width:700px){
+ .calendar-view #detail-body{padding:64px 16px 90px}
+ .life-calendar{width:min(100%,calc((100dvh - 154px)*.68));aspect-ratio:.68;min-width:0}
+ .calendar-copy{padding:17px 23px 78px}.calendar-view .calendar-copy h3{font-size:22px;margin:8px 0 12px}.calendar-view .calendar-copy p{font-size:16px;line-height:1.55}
+ .calendar-rings{inset-inline:9px}.calendar-rings i{width:7px;height:27px}.calendar-navigation{left:12px;right:12px}.calendar-gesture-hint{font-size:11px}
+}
+@media(max-height:600px) and (min-width:701px){.life-calendar{width:350px;aspect-ratio:.88}.calendar-view #detail-body{padding-top:55px}.calendar-view .calendar-copy p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.calendar-turn .calendar-leaf-segment{transition:none!important}}
+
+.calendar-turn::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#50331f55,transparent 80%);opacity:var(--turn-shadow,0);pointer-events:none}
